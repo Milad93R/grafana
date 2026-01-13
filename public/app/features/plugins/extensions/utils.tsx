@@ -420,6 +420,7 @@ export function createExtensionSubMenu(extensions: PluginExtensionLink[]): Panel
         href: extension.path,
         onClick: extension.onClick,
         iconClassName: extension.icon,
+        prefix: extension.prefix,
       });
       continue;
     }
@@ -433,6 +434,7 @@ export function createExtensionSubMenu(extensions: PluginExtensionLink[]): Panel
       href: extension.path,
       onClick: extension.onClick,
       iconClassName: extension.icon,
+      prefix: extension.prefix,
     });
   }
 
@@ -482,6 +484,8 @@ export function getLinkExtensionOverrides(
       icon = config.icon,
       category = config.category,
       openInNewTab = config.openInNewTab,
+      suffix = config.suffix,
+      prefix = config.prefix,
       ...rest
     } = overrides;
 
@@ -507,6 +511,8 @@ export function getLinkExtensionOverrides(
       icon,
       category,
       openInNewTab,
+      suffix,
+      prefix,
     };
   } catch (error) {
     if (error instanceof Error) {
