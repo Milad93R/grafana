@@ -6,6 +6,8 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+
+	"github.com/grafana/grafana/pkg/util/sqlite"
 )
 
 // ITestDB is an interface of arguments for testing db
@@ -114,7 +116,7 @@ func sqLite3TestDB() (*TestDB, error) {
 		}
 	}
 
-	ret.ConnStr = "file:" + sqliteDb + "?cache=private&mode=rwc"
+	ret.ConnStr = "file:" + sqliteDb + "?cache=" + sqlite.GetCacheMode() + "&mode=rwc"
 	if os.Getenv("SQLITE_JOURNAL_MODE") != "false" {
 		// For tests, set sync=OFF for faster commits. Reference: https://www.sqlite.org/pragma.html#pragma_synchronous.
 		ret.ConnStr += "&_journal_mode=WAL&_synchronous=OFF"

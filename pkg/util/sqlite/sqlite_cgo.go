@@ -45,3 +45,7 @@ func ErrorMessage(err error) string {
 func DriverType() string {
 	return "mattn/go-sqlite3 (CGO enabled)"
 }
+
+func GetCacheMode() string {
+	return "private"
+}

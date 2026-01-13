@@ -38,8 +38,8 @@ var dsnAlias = map[string]string{
 }
 
 var dsnMapping = map[string]string{
-	"cache":                "", // unsupported
-	"mode":                 "", // unsupported
+	"cache":                "cache",
+	"mode":                 "mode",
 	"_journal_mode":        "_pragma",
 	"_synchronous":         "_pragma",
 	"_locking_mode":        "_pragma",
@@ -86,6 +86,8 @@ func convertSQLite3URL(dsn string) (string, error) {
 			q.Set("_txlock", value)
 		case "_time_format":
 			q.Set("_time_format", value)
+		case "cache", "mode":
+			q.Set(key, value)
 		}
 	}
 	if len(q) > 0 {
@@ -147,4 +149,8 @@ func ErrorMessage(err error) string {
 		return sqliteErr.Error()
 	}
 	return ""
+}
+
+func GetCacheMode() string {
+	return "shared"
 }
